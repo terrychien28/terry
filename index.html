@@ -1,0 +1,424 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terry & Davis廚房｜蒲團（平安歸）</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      background: #f8f4ea;
+      color: #263522;
+      line-height: 1.75;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 24px;
+      background:
+        linear-gradient(135deg, rgba(43, 91, 49, 0.92), rgba(183, 139, 58, 0.84)),
+        url("01.jpg") center/cover;
+      color: #fff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      top: -96px;
+      right: -80px;
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      bottom: -64px;
+      left: -56px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      margin-bottom: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 5.4rem);
+      line-height: 1.08;
+      margin-bottom: 22px;
+      font-weight: 900;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      font-size: clamp(1.08rem, 2.4vw, 1.42rem);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #2d6a35;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #fff;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 68px 22px;
+    }
+
+    section {
+      margin-bottom: 68px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title small {
+      color: #9c7130;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      color: #244b2a;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-top: 8px;
+      line-height: 1.25;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0 auto 26px;
+      text-align: center;
+      color: #58614d;
+      font-size: 1.08rem;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .photo-card {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(162, 135, 73, 0.16);
+      border-radius: 18px;
+      box-shadow: 0 16px 35px rgba(68, 83, 48, 0.11);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      background: #e9dfc8;
+    }
+
+    .photo-card figcaption {
+      padding: 14px 18px;
+      color: #58614d;
+      font-weight: 800;
+    }
+
+    .photo-grid + .cards {
+      margin-top: 26px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card,
+    .recipe-panel {
+      background: #fff;
+      border: 1px solid rgba(162, 135, 73, 0.16);
+      border-radius: 18px;
+      box-shadow: 0 16px 35px rgba(68, 83, 48, 0.11);
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card h3 {
+      color: #2d5c32;
+      margin-bottom: 10px;
+      font-size: 1.28rem;
+    }
+
+    .card p,
+    .card li {
+      color: #58614d;
+    }
+
+    .recipe-panel {
+      overflow: hidden;
+    }
+
+    .recipe-hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .recipe-copy {
+      padding: 34px;
+    }
+
+    .recipe-copy h3 {
+      color: #244b2a;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .recipe-copy p {
+      color: #59614b;
+      font-size: 1.05rem;
+    }
+
+    .recipe-image {
+      min-height: 340px;
+      background:
+        linear-gradient(135deg, rgba(36, 75, 42, 0.2), rgba(208, 161, 74, 0.16)),
+        url("01.jpg") center/cover;
+    }
+
+    .recipe-body {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      padding: 34px;
+      border-top: 1px solid #eee3c8;
+    }
+
+    .recipe-body h4 {
+      color: #2d5c32;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    ol,
+    ul {
+      padding-left: 1.35rem;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .note {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #f3ead0;
+      color: #654b22;
+      font-weight: 800;
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 4.5em;
+      border-bottom: 2px solid currentColor;
+      transform: translateY(-0.12em);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      background: #244b2a;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        min-height: 78vh;
+      }
+
+      .recipe-hero,
+      .recipe-body {
+        grid-template-columns: 1fr;
+      }
+
+      .recipe-image {
+        min-height: 260px;
+        order: -1;
+      }
+
+      .recipe-copy,
+      .recipe-body {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="tag">Terry &amp; Davis廚房</div>
+      <h1>蒲團（平安歸）</h1>
+      <p>用小米、五穀米、豆包、香菇與海苔層層包起來的家常料理。蒸熟溫潤，放涼後也能沾木薯粉炸成外酥內香的版本。</p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="#recipe">查看食譜</a>
+        <a class="btn btn-secondary" href="#tips">沾醬建議</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-title">
+        <small>Kitchen Notes</small>
+        <h2>Terry &amp; Davis廚房</h2>
+      </div>
+      <p class="lead">把日常餐桌上的溫暖整理成清楚好做的食譜，讓每一道菜都能被記住、被分享，也能在家裡再次做出同樣的味道。</p>
+      <div class="photo-grid" aria-label="料理照片">
+        <figure class="photo-card">
+          <img src="01.jpg" alt="蒲團料理照片一" />
+          <figcaption>蒲團（平安歸）照片</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="02.jpg" alt="蒲團料理照片二" />
+          <figcaption>料理照片 02</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="03.jpg" alt="蒲團料理照片三" />
+          <figcaption>料理照片 03</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="04.jpg" alt="蒲團料理照片四" />
+          <figcaption>料理照片 04</figcaption>
+        </figure>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>穀香主體</h3>
+          <p>小米與五穀米先煮熟，讓口感有黏性也有顆粒感，方便後續壓實成形。</p>
+        </div>
+        <div class="card">
+          <h3>豆包香氣</h3>
+          <p>豆包切丁後拌入米飯，乾豆包皮則作為外層，蒸後帶出柔軟豆香。</p>
+        </div>
+        <div class="card">
+          <h3>可蒸可炸</h3>
+          <p>熱蒸是溫潤版，放涼後沾木薯粉油炸，則會多一層酥脆口感。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="recipe">
+      <div class="section-title">
+        <small>Recipe</small>
+        <h2>蒲團（平安歸）食譜</h2>
+      </div>
+
+      <div class="recipe-panel">
+        <div class="recipe-hero">
+          <div class="recipe-copy">
+            <h3>蒲團（平安歸）</h3>
+            <p>以米飯與豆製品為主體，加入紅K、香菇與醬油香氣，再用豆包皮與海苔包裹壓實。適合蒸好直接享用，也適合冷卻後做成炸物。</p>
+          </div>
+          <div class="recipe-image" aria-label="蒲團料理照片"></div>
+        </div>
+
+        <div class="recipe-body">
+          <div>
+            <h4>材料</h4>
+            <ul>
+              <li>小米4杯、五穀米1杯，煮熟備用（電鍋煮）。</li>
+              <li>豆包8片，切細丁。</li>
+              <li>紅K切細丁，炒香。</li>
+              <li>香菇泡軟切細丁，加<span class="blank"></span>炒香，再加入東成醬油少許。</li>
+              <li>乾豆包皮撕成2片、壽司海苔1張。</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>做法</h4>
+            <ol>
+              <li>將煮熟的小米與五穀米、豆包丁、紅K丁、香菇材料加在一起混均，備用。</li>
+              <li>取中小形菜盤，先鋪上保鮮膜，再放半邊豆皮、另一半豆皮，接著鋪上海苔皮。將混合好的材料放入內壓實，再將海苔皮往內壓，最後把豆皮往內包。</li>
+              <li>完成後用保鮮膜把食材包好，拍打並壓實。放入鍋中蒸20分鐘即可。</li>
+              <li>也可放涼後沾木薯粉炸。</li>
+            </ol>
+            <div class="note" id="tips">沾醬建議：可以搭配辣椒，也可以搭配山東醬白菜。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Terry &amp; Davis廚房｜家常食譜紀錄
+  </footer>
+</body>
+</html>
